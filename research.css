@@ -123,3 +123,97 @@
   .talk-flow .diagram-arrow { transform: rotate(90deg); }
   .talk-datasets, .talk-strategy, .ensemble-compare { grid-template-columns: 1fr; }
 }
+
+.listening-tracks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.listening-track {
+  flex: 0 1 300px;
+  min-width: min(100%, 240px);
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.listening-track b {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.listening-track audio {
+  display: block;
+  width: 100%;
+  height: 38px;
+}
+
+.instrument-comparison {
+  margin-top: 12px;
+}
+.instrument-comparison summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 650;
+}
+.instrument-comparison .listening-tracks {
+  margin-top: 12px;
+}
+
+.listening-tracks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 8px 16px;
+}
+.listening-track {
+  min-width: 0;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.listening-track b {
+  margin-bottom: 4px;
+}
+.listening-example {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 8px 16px;
+}
+.listening-example > .diagram-title,
+.listening-example > .metric-note {
+  grid-column: 1 / -1;
+}
+.listening-example > .listening-tracks {
+  display: contents;
+}
+
+/* Align the same instrument across model columns. */
+.listening-example.comparison-scissor {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.listening-example.comparison-sam {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.comparison-headings {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.comparison-headings.comparison-scissor {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.comparison-headings.comparison-sam {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 700px) {
+  .listening-example.comparison-scissor {
+    grid-template-columns: repeat(2, minmax(230px, 1fr));
+  }
+  .listening-example.comparison-sam {
+    grid-template-columns: repeat(3, minmax(230px, 1fr));
+  }
+}

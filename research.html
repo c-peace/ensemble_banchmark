@@ -38,6 +38,36 @@
             <span class="diagram-arrow" aria-hidden="true">→</span>
             <div class="diagram-box"><b>악기별 WAV 파일</b><div class="talk-tracks"><span>바이올린.wav</span><span>첼로.wav</span><span>플루트.wav</span></div></div>
           </div>
+          <div class="diagram listening-example">
+            <div class="diagram-title">혼합음과 악기별 정답 비교</div>
+            <p class="metric-note">SynthSOD 테스트의 같은 8초 구간(sod_998_submix2, 16–24초)에서 합주와 다섯 악기의 정답 음원을 들을 수 있습니다.</p>
+            <div class="listening-tracks">
+              <div class="listening-track">
+                <b id="clip-mixture">01 혼합음</b>
+                <audio controls preload="none" aria-labelledby="clip-mixture" src="assets/audio/sod998/01-mixture.mp3"></audio>
+              </div>
+              <div class="listening-track">
+                <b id="clip-violin-reference">02 정답 바이올린</b>
+                <audio controls preload="none" aria-labelledby="clip-violin-reference" src="assets/audio/sod998/02-violin-reference.mp3"></audio>
+              </div>
+              <div class="listening-track">
+                <b id="clip-viola-reference">정답 비올라</b>
+                <audio controls preload="none" aria-labelledby="clip-viola-reference" src="assets/audio/sod998/viola-reference.mp3"></audio>
+              </div>
+              <div class="listening-track">
+                <b id="clip-cello-reference">정답 첼로</b>
+                <audio controls preload="none" aria-labelledby="clip-cello-reference" src="assets/audio/sod998/cello-reference.mp3"></audio>
+              </div>
+              <div class="listening-track">
+                <b id="clip-bass-reference">정답 더블베이스</b>
+                <audio controls preload="none" aria-labelledby="clip-bass-reference" src="assets/audio/sod998/bass-reference.mp3"></audio>
+              </div>
+              <div class="listening-track">
+                <b id="clip-timpani-reference">정답 팀파니</b>
+                <audio controls preload="none" aria-labelledby="clip-timpani-reference" src="assets/audio/sod998/timpani-reference.mp3"></audio>
+              </div>
+            </div>
+          </div>
           <p><strong>평가</strong>는 분리한 음원을 악기별 정답 음원과 비교해 왜곡 정도를 SDR(dB)로 측정합니다. 종합 SDR이 높을수록 순위가 높습니다.</p>
           <h3>제공 데이터</h3>
           <dl class="talk-datasets">
@@ -58,6 +88,16 @@
           <h3>비교한 모델의 validation 결과</h3><p>발표자료에 수록된 검증 결과입니다. 일부 팀원 실험은 기존 리더보드와 동일한 평가 조건인지 확인 중입니다.</p>
           <div class="table-wrap" role="region" tabindex="0" aria-label="발표자료 전문 모델 성능 비교"><table class="research-table"><thead><tr><th scope="col">모델</th><th scope="col">종합 SDR</th><th scope="col">SynthSOD</th><th scope="col">URMP</th></tr></thead><tbody><tr><td><strong>SCISSOR audio-only</strong></td><td><strong>3.584</strong></td><td>5.776</td><td>1.391</td></tr><tr><td>Tunturi X-UMX</td><td>2.534</td><td>4.296</td><td>0.772</td></tr><tr><td>X-UMX 대회 기준</td><td>1.469</td><td>—</td><td>—</td></tr><tr><td>X-UMX strong</td><td>1.273</td><td>1.762</td><td>0.785</td></tr><tr><td>BS-RoFormer</td><td>1.184</td><td>1.395</td><td>0.973</td></tr><tr><td>Mel-Band-RoFormer</td><td>1.169</td><td>1.347</td><td>0.991</td></tr><tr><td>HTDemucs</td><td>0.387</td><td>0.359</td><td>0.416</td></tr><tr><td>DTTNet</td><td>0.000</td><td>−0.001</td><td>0.001</td></tr></tbody></table></div>
           <p>비교한 후보 중 <strong>SCISSOR audio-only</strong>의 종합 SDR이 3.584 dB로 가장 높아 후속 실험의 출발점으로 선택했습니다.</p>
+          <div class="diagram listening-example">
+            <div class="diagram-title">X-UMX 기준 모델의 악기별 출력</div>
+            <div class="listening-tracks">
+              <div class="listening-track"><b id="clip-03-xumx-baseline">바이올린 · X-UMX 기준</b><audio controls preload="none" aria-labelledby="clip-03-xumx-baseline" src="assets/audio/sod998/03-xumx-baseline.mp3"></audio></div>
+            </div>
+                <div class="listening-track"><b id="clip-cello-xumx">첼로 · X-UMX 기준</b><audio controls preload="none" aria-labelledby="clip-cello-xumx" src="assets/audio/sod998/cello-xumx.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-viola-xumx">비올라 · X-UMX 기준</b><audio controls preload="none" aria-labelledby="clip-viola-xumx" src="assets/audio/sod998/viola-xumx.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-bass-xumx">콘트라베이스 · X-UMX 기준</b><audio controls preload="none" aria-labelledby="clip-bass-xumx" src="assets/audio/sod998/bass-xumx.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-timpani-xumx">팀파니 · X-UMX 기준</b><audio controls preload="none" aria-labelledby="clip-timpani-xumx" src="assets/audio/sod998/timpani-xumx.mp3"></audio></div>
+          </div>
           <h3 class="research-topic-break">SCISSOR audio-only</h3><p>논문의 아이디어를 바탕으로 구현한 15악기 분리 모델입니다. 주파수 밴드와 시간·주파수 특징을 이용해 악기별 복소수 마스크를 추정합니다.</p>
           <div class="diagram scissor-model" role="group" aria-label="SCISSOR audio-only 구조: 합주 음원을 변환하고 96개 밴드로 나눈 뒤 시간과 주파수 특징을 인코딩합니다. 악기별 학습 쿼리와 오디오 특징을 매칭해 각 악기와 배경에 성분을 배분하고 복소수 마스크를 추정해 악기별 음원을 만듭니다.">
             <div class="diagram-title">SCISSOR audio-only 구조</div>
@@ -96,6 +136,22 @@
           <span class="test-label">공개 validation · SDR dB</span>
           <div class="table-wrap" role="region" tabindex="0" aria-label="SCISSOR 재조합 전후 검증 결과"><table class="research-table"><thead><tr><th scope="col">실험</th><th scope="col">종합 SDR</th><th scope="col">SynthSOD</th><th scope="col">URMP</th></tr></thead><tbody><tr><td>재조합 전</td><td>3.584</td><td>5.776</td><td>1.391</td></tr><tr><td>재조합 후</td><td><strong>4.046</strong></td><td><strong>6.893</strong></td><td>1.199</td></tr></tbody></table></div>
           <p><strong>재조합 후 SynthSOD의 SDR은 1.117 dB 올랐고 URMP는 0.192 dB 내려갔습니다.</strong> 학습 데이터에는 합성 연주인 SynthSOD만 있었습니다. 합성 트랙을 섞어 만든 새 조합은 SynthSOD 검증에는 도움이 됐지만, 실제 연주인 URMP의 녹음 특성까지 학습하기는 어려웠을 가능성이 있습니다.</p>
+          <div class="diagram listening-example comparison-scissor">
+            <div class="diagram-title">SCISSOR 재조합 전후 악기별 비교</div>
+            <div class="comparison-headings comparison-scissor" aria-hidden="true"><span>SCISSOR 기본</span><span>SCISSOR 재조합</span></div>
+            <div class="listening-tracks">
+              <div class="listening-track"><b id="clip-04-scissor-baseline">바이올린 · SCISSOR 기본</b><audio controls preload="none" aria-labelledby="clip-04-scissor-baseline" src="assets/audio/sod998/04-scissor-baseline.mp3"></audio></div>
+              <div class="listening-track"><b id="clip-05-scissor-remix">바이올린 · SCISSOR 재조합</b><audio controls preload="none" aria-labelledby="clip-05-scissor-remix" src="assets/audio/sod998/05-scissor-remix.mp3"></audio></div>
+            </div>
+                <div class="listening-track"><b id="clip-cello-scissor-base">첼로 · SCISSOR 기본</b><audio controls preload="none" aria-labelledby="clip-cello-scissor-base" src="assets/audio/sod998/cello-scissor-base.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-cello-scissor-remix">첼로 · SCISSOR 재조합</b><audio controls preload="none" aria-labelledby="clip-cello-scissor-remix" src="assets/audio/sod998/cello-scissor-remix.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-viola-scissor-base">비올라 · SCISSOR 기본</b><audio controls preload="none" aria-labelledby="clip-viola-scissor-base" src="assets/audio/sod998/viola-scissor-base.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-viola-scissor-remix">비올라 · SCISSOR 재조합</b><audio controls preload="none" aria-labelledby="clip-viola-scissor-remix" src="assets/audio/sod998/viola-scissor-remix.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-bass-scissor-base">콘트라베이스 · SCISSOR 기본</b><audio controls preload="none" aria-labelledby="clip-bass-scissor-base" src="assets/audio/sod998/bass-scissor-base.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-bass-scissor-remix">콘트라베이스 · SCISSOR 재조합</b><audio controls preload="none" aria-labelledby="clip-bass-scissor-remix" src="assets/audio/sod998/bass-scissor-remix.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-timpani-scissor-base">팀파니 · SCISSOR 기본</b><audio controls preload="none" aria-labelledby="clip-timpani-scissor-base" src="assets/audio/sod998/timpani-scissor-base.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-timpani-scissor-remix">팀파니 · SCISSOR 재조합</b><audio controls preload="none" aria-labelledby="clip-timpani-scissor-remix" src="assets/audio/sod998/timpani-scissor-remix.mp3"></audio></div>
+          </div>
         </section>
         <section class="research-section" id="ensemble">
           <p class="section-kicker">MODEL COMBINATION</p><h2>두 모델은 서로를 보완할까?</h2><p>SCISSOR와 Tunturi X-UMX를 함께 활용해 두 가지 방법을 비교했습니다.</p>
@@ -113,6 +169,7 @@
           </div>
           <span class="test-label">공개 validation · SDR dB</span><div class="table-wrap" role="region" tabindex="0" aria-label="앙상블 검증 결과"><table class="research-table"><thead><tr><th scope="col">실험</th><th scope="col">종합 SDR</th><th scope="col">SynthSOD</th><th scope="col">URMP</th></tr></thead><tbody><tr><td>Tunturi X-UMX</td><td>2.534</td><td>4.296</td><td>0.772</td></tr><tr><td>SCISSOR 재조합</td><td>4.046</td><td>6.893</td><td>1.199</td></tr><tr><td>출력 평균</td><td>3.626</td><td>5.858</td><td>1.395</td></tr><tr><td>악기별 모델 선택</td><td><strong>4.065</strong></td><td>6.851</td><td>1.279</td></tr></tbody></table></div>
           <p>두 방식 중 <strong>악기별 모델 선택</strong>이 종합 SDR 4.065 dB로 가장 높았습니다. 모델 선택과 성능 확인에는 같은 validation을 사용했습니다.</p>
+          <p class="metric-note">이 예시의 바이올린은 앙상블에서도 SCISSOR 재조합 출력을 선택해 05와 같습니다.</p>
         </section>
         <section class="research-section" id="sam">
           <p class="section-kicker">SAM AUDIO ADAPTATION</p><h2>범용 모델을 오케스트라에 맞추다</h2>
@@ -127,9 +184,21 @@
             <li>합주 음원과 악기 설명을 조건으로 <strong>Flow Matching</strong>을 사용합니다.</li>
             <li>잡음에서 정답 음원으로 향하는 방향과 모델의 예측 방향을 평균제곱오차(MSE)로 비교하고, DiT의 LoRA 가중치만 갱신합니다.</li>
           </ul>
-          <h3 class="research-topic-break">기본 LoRA 학습 전후 · 내부 개발 진단</h3><p>내부 개발용 6곡에서 같은 20초 구간을 사용해 학습 전후를 비교했습니다. 4초 창으로 분리한 결과를 곡·악기 조합과 생성 시드에 걸쳐 평균했습니다.</p>
-          <div class="table-wrap" role="region" tabindex="0" aria-label="SAM Audio 개발용 학습 전후 비교"><table class="research-table"><thead><tr><th scope="col">SAM Audio Small</th><th scope="col">SDR ↑</th><th scope="col">SAJ ↑</th><th scope="col">CLAP ↑</th></tr></thead><tbody><tr><td>학습 전</td><td>−5.383</td><td>2.922</td><td>0.352</td></tr><tr><td>기본 LoRA 학습 후</td><td>−3.312</td><td>3.008</td><td>0.377</td></tr></tbody></table></div>
-          <p class="metric-note">SAJ는 자동 품질 평가 점수이며 사람의 청취 점수가 아닙니다. CLAP은 음원과 악기 설명의 의미 일치도를 나타냅니다.</p>
+          <h3 class="research-topic-break">SAM Audio Small · 기본 LoRA 학습 전후</h3>
+          <p>사전학습된 SAM Audio Small을 출발점으로 삼아 오케스트라 음원에 기본 LoRA를 학습했습니다. 아래는 발표자료의 대회 validation 결과입니다.</p>
+          <div class="table-wrap" role="region" tabindex="0" aria-label="SAM Audio Small 사전학습 및 기본 LoRA 검증 결과">
+            <table class="research-table">
+              <thead><tr><th scope="col">모델 · 학습 상태</th><th scope="col">종합 SDR ↑</th><th scope="col">SynthSOD SDR</th><th scope="col">URMP SDR</th></tr></thead>
+              <tbody>
+                <tr><td>LoRA 학습 전</td><td>−1.846</td><td>−2.100</td><td>−1.593</td></tr>
+                <tr><td>기본 LoRA 학습 후</td><td>−0.271</td><td>−0.445</td><td>−0.096</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="talk-bullets">
+            <li>기본 LoRA 학습 후 종합 SDR은 −0.271 dB를 기록했습니다.</li>
+            <li>학습 후 SynthSOD와 URMP의 SDR은 각각 −0.445 dB와 −0.096 dB입니다.</li>
+          </ul>
           <h3 class="research-topic-break">마스킹 보조 인코더</h3>
           <p>보조 인코더가 오케스트라 합주의 시간·주파수 패턴을 미리 익히면, 목표 악기를 분리하는 데 도움이 되는 특징을 제공할 수 있다고 봤습니다.</p>
           <ul class="talk-bullets">
@@ -155,6 +224,27 @@
           <div class="diagram" role="group" aria-label="STEER-LoRA 학습 구조"><div class="diagram-title">STEER-LoRA 학습 절차</div><div class="lora-figure"><div class="lora-main"><div class="lora-data">입력 합주<br><small>4초</small></div><span class="lora-arrow">→</span><div class="lora-encoder">오디오<br>인코더</div><span class="lora-arrow">→</span><div class="lora-dit">DiT<br>LoRA 학습</div><span class="lora-arrow">→</span><div class="lora-decoder">오디오<br>디코더</div><span class="lora-arrow">→</span><div class="lora-outputs"><div class="lora-data">목표 음원</div><div class="lora-data">잔여 음원</div></div></div><div class="lora-condition"><span>↑</span><div class="lora-data">악기 설명 텍스트</div></div></div></div>
           <span class="test-label">전체 validation · 지표 비교</span><div class="table-wrap" role="region" tabindex="0" aria-label="SAM Audio STEER 비교"><table class="research-table"><thead><tr><th scope="col">실험</th><th scope="col">SDR ↑</th><th scope="col">SAJ ↑</th><th scope="col">CLAP ↑</th></tr></thead><tbody><tr><td>기본 LoRA</td><td>−0.271</td><td>3.297</td><td>0.446</td></tr><tr><td>STEER-LoRA</td><td><strong>0.334</strong></td><td>3.022</td><td>0.402</td></tr><tr><td>STEER + 재조합</td><td>0.100</td><td>3.149</td><td>0.449</td></tr></tbody></table></div>
           <p>기본 LoRA 대비 STEER-LoRA의 SDR은 상승했고, SAJ와 CLAP은 하락했습니다. STEER-LoRA에 악기 트랙 재조합을 추가하자 STEER 단독 대비 SAJ와 CLAP은 상승했고, SDR은 하락했습니다.</p>
+          <div class="diagram listening-example comparison-sam">
+            <div class="diagram-title">SAM Audio 악기별 출력 비교</div>
+            <div class="comparison-headings comparison-sam" aria-hidden="true"><span>학습 전</span><span>기본 LoRA</span><span>STEER-LoRA</span></div>
+            <div class="listening-tracks">
+              <div class="listening-track"><b id="clip-07-sam-pretrained">바이올린 · SAM Audio 학습 전</b><audio controls preload="none" aria-labelledby="clip-07-sam-pretrained" src="assets/audio/sod998/07-sam-pretrained.mp3"></audio></div>
+              <div class="listening-track"><b id="clip-08-sam-lora">바이올린 · SAM Audio 기본 LoRA</b><audio controls preload="none" aria-labelledby="clip-08-sam-lora" src="assets/audio/sod998/08-sam-lora.mp3"></audio></div>
+              <div class="listening-track"><b id="clip-09-sam-steer-lora">바이올린 · SAM Audio STEER-LoRA</b><audio controls preload="none" aria-labelledby="clip-09-sam-steer-lora" src="assets/audio/sod998/09-sam-steer-lora.mp3"></audio></div>
+            </div>
+                <div class="listening-track"><b id="clip-cello-sam-pretrained">첼로 · SAM Audio 학습 전</b><audio controls preload="none" aria-labelledby="clip-cello-sam-pretrained" src="assets/audio/sod998/cello-sam-pretrained.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-cello-sam-lora">첼로 · SAM Audio 기본 LoRA</b><audio controls preload="none" aria-labelledby="clip-cello-sam-lora" src="assets/audio/sod998/cello-sam-lora.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-cello-sam-steer">첼로 · SAM Audio STEER-LoRA</b><audio controls preload="none" aria-labelledby="clip-cello-sam-steer" src="assets/audio/sod998/cello-sam-steer.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-viola-sam-pretrained">비올라 · SAM Audio 학습 전</b><audio controls preload="none" aria-labelledby="clip-viola-sam-pretrained" src="assets/audio/sod998/viola-sam-pretrained.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-viola-sam-lora">비올라 · SAM Audio 기본 LoRA</b><audio controls preload="none" aria-labelledby="clip-viola-sam-lora" src="assets/audio/sod998/viola-sam-lora.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-viola-sam-steer">비올라 · SAM Audio STEER-LoRA</b><audio controls preload="none" aria-labelledby="clip-viola-sam-steer" src="assets/audio/sod998/viola-sam-steer.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-bass-sam-pretrained">콘트라베이스 · SAM Audio 학습 전</b><audio controls preload="none" aria-labelledby="clip-bass-sam-pretrained" src="assets/audio/sod998/bass-sam-pretrained.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-bass-sam-lora">콘트라베이스 · SAM Audio 기본 LoRA</b><audio controls preload="none" aria-labelledby="clip-bass-sam-lora" src="assets/audio/sod998/bass-sam-lora.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-bass-sam-steer">콘트라베이스 · SAM Audio STEER-LoRA</b><audio controls preload="none" aria-labelledby="clip-bass-sam-steer" src="assets/audio/sod998/bass-sam-steer.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-timpani-sam-pretrained">팀파니 · SAM Audio 학습 전</b><audio controls preload="none" aria-labelledby="clip-timpani-sam-pretrained" src="assets/audio/sod998/timpani-sam-pretrained.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-timpani-sam-lora">팀파니 · SAM Audio 기본 LoRA</b><audio controls preload="none" aria-labelledby="clip-timpani-sam-lora" src="assets/audio/sod998/timpani-sam-lora.mp3"></audio></div>
+                <div class="listening-track"><b id="clip-timpani-sam-steer">팀파니 · SAM Audio STEER-LoRA</b><audio controls preload="none" aria-labelledby="clip-timpani-sam-steer" src="assets/audio/sod998/timpani-sam-steer.mp3"></audio></div>
+          </div>
         </section>
         <section class="research-section" id="conclusion">
           <p class="section-kicker">FINDINGS &amp; LIMITATIONS</p><h2>결과에서 살펴볼 점</h2>
@@ -178,5 +268,15 @@
     </div>
     <footer class="footer"><span>Ensemble Benchmark</span></footer>
   </div>
+  <script>
+    const presentationClips = document.querySelectorAll('.listening-track audio');
+    for (const clip of presentationClips) {
+      clip.addEventListener('play', () => {
+        for (const other of presentationClips) {
+          if (other !== clip) other.pause();
+        }
+      });
+    }
+  </script>
 </body>
 </html>
